@@ -102,12 +102,13 @@ sub _build_rawfield {
     #Comment as unnormalized
     #$Es*=$bs->((0))/$self->haydock->metric->epsilon;
     my $Esp=sqrt(2)*$Es(:,(0)); # choose +k spinor component.
+    # sqrt(2) undoes spinor normalization
     $Esp *= $self->filter->(*1) if $self->has_filter;
     ##get cartesian out of the way, fourier transform, put cartesian.
-    my $field_R=GtoR($Esp, $ndims, 1);
-    $field_R*=$self->haydock->B->nelem; #scale??
+    my $field_R=GtoR($Esp, $ndims, 1); #this ifft includes a i/N factor
+    $field_R*=$self->haydock->B->nelem; # 
     my $b0=$self->haydock->bs->slice('(0)'); # #First state normalization factor
-    $field_R*=$b0; #scale??
+    $field_R*=$b0; # undoing the metric normalization of first state
     $field_R*= -4*PI; # Interpreting the first state as external polarization.
     return $field_R; #result is xy,nx,ny...
 }
