@@ -102,7 +102,7 @@ sub _build_field {
     #$Es*=$bs->((0))/$self->haydock->metric->epsilon;
     my $Esp=$Es(:,(0)); # choose +k spinor component.
     my $e_0=1/($Esp->slice(":" . ",(0)" x $ndims)
-	       *$self->haydock->polarization->conj)->sumover;
+	       *$self->haydock->normalizedPolarization->conj)->sumover;
     # Normalize result so macroscopic field is 1.
     $Esp*=$e_0;
     $Esp *= $self->filter->(*1) if $self->has_filter;

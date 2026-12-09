@@ -140,11 +140,15 @@ sub _build_field {
     #Comment as normalization below makes it useless
     #$Es*=$bs->((0))/$self->haydock->metric->epsilon;
     my $Esp=$Es(:,(0)); # choose +k spinor component.
-    # project unto polarization?
-    my $e_0=1/($Esp->slice(":" . ",(0)" x $ndims)
-	       *$self->haydock->polarization->conj)->sumover;
-    # Normalize result so macroscopic field is 1.
-    $Esp*=$e_0;
+    # project unto polarization: component of macroscopic field along
+    # the polarization
+    my $e_0=1/($Esp->slice(":" . ",(0)" x $ndims) #keeping only G=0
+	       *$self->haydock->normalizedPolarization->conj)->sumover;
+    # ??? shall we use normalized polarization? 
+    # Normalize result so macroscopic field is 1. Fixing the scale
+    # through the projection we get the microscopic field per unit
+    # macroscopic field along ê
+    $Esp*=$e_0; 
     $Esp *= $self->filter->(*1) if $self->has_filter;
     ##get cartesian out of the way, fourier transform, put cartesian.
     my $field_R=GtoR($Esp, $ndims, 1);
