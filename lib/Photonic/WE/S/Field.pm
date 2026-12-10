@@ -160,7 +160,6 @@ sub _build_field {
     # the polarization
     my $e_0=1/($Esp->slice(":" . ",(0)" x $ndims) #keeping only G=0
 	       *$self->haydock->normalizedPolarization->conj)->sumover;
-    # ??? shall we use normalized polarization? 
     # Normalize result so macroscopic field is 1. Fixing the scale
     # through the projection we get the microscopic field per unit
     # macroscopic field along ê
